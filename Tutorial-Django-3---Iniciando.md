@@ -1,5 +1,8 @@
 # Tutorial Django
 
+### instalar o django
+`pip install django`
+
 ### Criar um projeto
 `django-admin startproject momeDoProjeto .`
 
