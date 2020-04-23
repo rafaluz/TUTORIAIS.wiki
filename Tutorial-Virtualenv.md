@@ -46,6 +46,6 @@
 
 Observação1: criar o ambiente dentro da pasta do projeto Django
 
-Observação2: não esquecer de adicionar a pasta do ambiente no .gitignore para que ele não seja enviado para o github.
+Observação2: não esquecer de adicionar a pasta do ambiente virtual no .gitignore para que ele não seja enviado para o github.
 
 Observação3: É melhor usar o virtualenvwrapper, ou anaconda.
