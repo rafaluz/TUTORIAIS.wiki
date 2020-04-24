@@ -29,7 +29,10 @@ Todo App criado deve ser incluido no settings.py
 
 
 ***
-# Iniciando na prática (criando um hello world)
+# Iniciando na prática
+
+Primeiro, iremos criar um hello world
+
 1. Crie um projeto chamado delivery
 1. Crie um app chamado pedido
    1. mova para dentro da pasta delivery (ou já crie dentro dela)
