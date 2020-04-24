@@ -52,3 +52,45 @@ Todo App criado deve ser incluido no settings.py
 >     def helloWorld(request):  
 >         return HttpResponse('Olá, mundo!')  
 
+## Criando um modelo
+
+No arquivo models.py
+
+>     class Produto(models.Model):
+>         nome = models.CharField(max_length=70)
+>         valor = models.FloatField()
+>         def __str__(self):
+>             return self.nome
+
+Agora utilize o **makemigrations** para identificar o nomo modelo e o **migrate** para aplicar as alterações no banco de dados.
+
+Mexendo pelo terminal:     
+### Abrir terminal   
+`python manage.py shell `  
+
+### importar o modelo    
+`from . import models ` 
+
+### Pegar a lista de produtos       
+`Produto.objects.all()  `
+
+### Salvar um produto no banco de dados   
+> produto = Produto(nome="arroz",valor=3.50)  
+> produto.save()  
+
+### Pegar um único produto:    
+> produto = Produto.objects.get(id=1)   
+ 
+### remover o produto   
+> produto.delete()
+
+Como visualizar o banco de dados mais facilmente? Se você estiver utilizando o sqlite, utilize o sqliteStudio.
+ 
+## Usando o django admin
+
+Primeiro crie um superuser para ter acesso a página admin: `python manage.py createsuperuser`   
+Acesse a url: localhost:8000/admin  
+
+Registrando o modelo no arquivo admin.py:   
+>     from . import models
+>     admin.site.register(models.Produto)
