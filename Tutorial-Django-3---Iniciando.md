@@ -97,3 +97,34 @@ Acesse a url: localhost:8000/admin
 Registrando o modelo no arquivo admin.py:   
 >     from . import models
 >     admin.site.register(models.Produto)
+
+## Listando os produtos
+
+Criando a url: 
+  
+> path('listar_produto', views.listarProdutos, name='listar_produto'),  
+
+Criando a view:   
+>     def listarProdutos(request):
+>         produtos = Produto.objects.all()
+>         return render(request, 'produto/produto_list.html',{'produtos': produtos})
+
+Criando o template:    
+>     {% for produto in produtos %}
+>         <p>Nome: {{ produto.nome }}</p>
+>         <p>Valor: {{ produto.valor }}</p>
+>         <hr>
+>     {% endfor %}
+
+## Mostrando detalhes de um produto
+URL:   
+>    path('detalhar_produto/<int:id>', views.detalhesProduto, name='detalhar_produto'),
+
+View:    
+>     def detalhesProduto(request, id):
+>         produto = Produto.objects.get(id=id)
+>         return render(request, 'produto/produto_details.html',{'produto': produto})
+
+Template:  
+>     <p>Nome: {{ produto.nome }}</p>
+>     <p>Valor: {{ produto.valor }}</p> 
