@@ -128,3 +128,41 @@ View:
 Template:  
 >     <p>Nome: {{ produto.nome }}</p>
 >     <p>Valor: {{ produto.valor }}</p> 
+
+## Estendendo Templates  
+Criando o template base.html   
+>     <nav>Aqui vem o navbar</nav>
+>     <div style="background-color: bisque;">
+>
+>         {% block content%}{% endblock %}
+>
+>     </div>
+>     <footer>Aqui vem o footer</footer>
+
+Criando template estendido de base.html:    
+>     {% extends 'base.html' %}
+>     {% block title %} Aqui vem o Titulo da Pagina {% endblock title %}
+>     {% block content %}
+>           Aqui vem o nosso html
+>     {% endblock content %}
+
+## Adicionar CSS e Javascript   
+Crie a pasta static, dentro dela a pasta css e javascript   
+Dentro de css crie o arquivo estilo.css   
+>     h1 {   
+>         color: blue;   
+>     }   
+>     p {   
+>         color: red;   
+>     }   
+Dentro de js crie o arquivo scripts.js   
+> console.log('JS adicionado com sucesso!')   
+
+No arquivo base.html   
+No inicio do documento: `{% load static %}`   
+Importando css:   
+>     <link rel="stylesheet" href="{% static 'css/estilo.css' %}">    
+Importando javascript   
+>     <script src="{% static 'js/scripts.js' %}"></script>   
+
+Agora, para praticar, importe os arquivos do bootstrap no seu template base.
