@@ -67,7 +67,7 @@ No arquivo models.py
 
 Agora utilize o **makemigrations** para identificar o nomo modelo e o **migrate** para aplicar as alterações no banco de dados.
 
-Mexendo pelo terminal:     
+### Mexendo pelo terminal:     
 ### Abrir terminal   
 `python manage.py shell `  
 
