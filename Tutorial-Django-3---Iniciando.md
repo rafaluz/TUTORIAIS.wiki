@@ -158,8 +158,7 @@ Dentro de css crie o arquivo estilo.css
 Dentro de js crie o arquivo scripts.js   
 > console.log('JS adicionado com sucesso!')   
 
-No arquivo base.html   
-No inicio do documento: `{% load static %}`   
+Para carregar os arquivos staticos no base.html, adicione no inicio do documento: `{% load static %}`   
 Importando css:   
 >     <link rel="stylesheet" href="{% static 'css/estilo.css' %}">    
 Importando javascript   
