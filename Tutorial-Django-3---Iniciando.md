@@ -1,6 +1,6 @@
 # Tutorial Django
 
-### instalar o django
+### Instalar o django
 `pip install django`
 
 ### Criar um projeto
