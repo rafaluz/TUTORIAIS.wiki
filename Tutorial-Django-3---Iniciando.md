@@ -160,8 +160,10 @@ Dentro de js crie o arquivo scripts.js
 
 Para carregar os arquivos staticos no base.html, adicione no inicio do documento:   
 >    {% load static %}  
+
 Importando css:   
->     <link rel="stylesheet" href="{% static 'css/estilo.css' %}">    
+`<link rel="stylesheet" href="{% static 'css/estilo.css' %}">`
+
 Importando javascript   
 >     <script src="{% static 'js/scripts.js' %}"></script>   
 
