@@ -11,25 +11,10 @@ Neste tutorial iremos criar o AgendaMedica, um sistema em que os pacientes serã
 # Uma pausa para entender as Class Based Views
 ## CRUD de horário (Schedule)
 
-# Sistema de autenticação do Django
-## Cadastro de Usuário 
+## Create
 
-## Edição do Usuário
+## Read
 
-## Login e Logout
+## Update
 
-## Recuperar senha
-
-## Adicionando a chave estrangeira do médico no Horário
-
-## Cadastrando as consultas
-
-## E o usuário médico?
-## Listando as consultas
-
-## Editando as consultas
-
-## Envio de e-mail no Django
-
-## Prontuário Médico
-Aqui, aprenderemos a utilizar múltiplos formulários 
+## Delete
