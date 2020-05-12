@@ -12,9 +12,9 @@ Crie os apps
 * accounts: nosso sistema de autenticação de usuários
 * consultation: contém os agendamentos e consultas)
 
-> django-admin startapp core
-> django-admin startapp accounts
-> django-admin startapp consultation
+> django-admin startapp core   
+> django-admin startapp accounts   
+> django-admin startapp consultation   
 
 Lembre-se que de mover as pastas dos apps para dentro da pasta agenda_medica   
 
@@ -28,10 +28,8 @@ Depois, inclua eles no arquivo de urls geral.
 
 > from django.contrib import admin
 > from django.urls import path, include
-
 > urlpatterns = [
 >     path('admin/', admin.site.urls),
-
 >     path('', include('agenda_medica.core.urls')),
 >     path('', include('agenda_medica.accounts.urls')),
 >     path('', include('agenda_medica.consultation.urls')),
@@ -47,16 +45,14 @@ Ainda em core, crie a pasta "templates" e dentro dela os arquivos base.html e in
 No arquivo base.html cole o código HTML do seu template base, carregue os arquivos staticos e crie os blocos content e title:   
 
 > {% load static %}
-
 > {% block title%}{% endblock %}
-
 > {% block content%}{% endblock %}
 
 Não esqueça que para carregar os arquivos css e javascript a importação deve ser feita nesse modelo:   
-> <link rel="stylesheet" href="{% static 'MaterialAdminLTE-master/bower_components/bootstrap/dist/css/bootstrap.min.css' %}">
-> ....   
-> ....   
-> <script src="{% static 'MaterialAdminLTE-master/bower_components/jquery/dist/jquery.min.js' %}"></script>
+`<link rel="stylesheet" href="{% static 'MaterialAdminLTE-master/bower_components/bootstrap/dist/css/bootstrap.min.css' %}"`
+....   
+....   
+`<script src="{% static 'MaterialAdminLTE-master/bower_components/jquery/dist/jquery.min.js' %}"></script>`
 
 
 
