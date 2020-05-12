@@ -26,14 +26,14 @@ Registre os Apps no settings
 Crie os arquivos urls.py  
 Depois, inclua eles no arquivo de urls geral.   
 
-> from django.contrib import admin
-> from django.urls import path, include
-> urlpatterns = [
->     path('admin/', admin.site.urls),
->     path('', include('agenda_medica.core.urls')),
->     path('', include('agenda_medica.accounts.urls')),
->     path('', include('agenda_medica.consultation.urls')),
-> ]
+>     from django.contrib import admin
+>     from django.urls import path, include
+>     urlpatterns = [
+>         path('admin/', admin.site.urls),
+>         path('', include('agenda_medica.core.urls')),
+>         path('', include('agenda_medica.accounts.urls')),
+>         path('', include('agenda_medica.consultation.urls')),
+>     ]
 
 # Preparando o App Core (Nosso template Base)   
 Vamos criar um template base em um app separado para que possamos reutilizar ele em outros projetos.   
