@@ -1,8 +1,12 @@
-# Sistema de autenticação do Django
+# Criando um sistema completo no Django 3
+### Parte 2 - App Accounts (Sistema de Autenticação do Django)
+
 ## Cadastro de Usuário 
 
 ## Edição do Usuário
 
-## Login e Logout
+## Login
+
+## Logout
 
 ## Recuperar senha
