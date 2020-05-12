@@ -44,9 +44,9 @@ Ainda em core, crie a pasta "**templates**" e dentro dela os arquivos **base.htm
 
 No arquivo **base.html** cole o código HTML do seu template base, carregue os arquivos estáticos e crie os blocos content e title:   
 
-> {% load static %}
-> {% block title%}{% endblock %}
-> {% block content%}{% endblock %}
+> {% load static %}    
+> {% block title%}{% endblock %}    
+> {% block content%}{% endblock %}     
 
 Não esqueça que para carregar os arquivos css e javascript a importação deve ser feita nesse modelo:   
 `<link rel="stylesheet" href="{% static 'MaterialAdminLTE-master/bower_components/bootstrap/dist/css/bootstrap.min.css' %}"`
@@ -82,34 +82,4 @@ Agora crie a view:
 Agora crie a rota.
 >      path('', views.index, name='index'),
 
-## Criando os Apps (Base, Accounts e Consultation)
-
-## Escolhendo o template base
-
-# Uma pausa para entender as Class Based Views
-## CRUD de horário (Schedule)
-
-## Read
-class Scheduler(models.Model):
-
-    # doctor = models.ForeignKey(User, verbose_name='User', related_name='scheduler', on_delete=models.CASCADE)
-    day = models.DateField("Dia")
-    hour = models.TimeField("Hora")
-
-    def __str__(self):
-        return self.day
-
-
-## Create
-
-Cria o botao de add
- <a class="btn btn-success pull-right bg-olive " href="{% url 'schedule_create' %}">
-            <i class="fa fa-plus" aria-hidden="true"> Novo</i>
-        </a>
-
-
-
-
-## Update
-
-## Delete
+Pronto, agora temos nosso projeto rodando com os Apps criados e nosso template base estruturado. Na continuação faremos o App Accounts, onde criaremos os usuários e o sistema de autenticação.
