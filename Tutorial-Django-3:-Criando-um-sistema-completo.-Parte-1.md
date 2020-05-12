@@ -38,11 +38,11 @@ Depois, inclua eles no arquivo de urls geral.
 # Preparando o App Core (Nosso template Base)   
 Vamos criar um template base em um app separado para que possamos reutilizar ele em outros projetos.   
 
-Em core crie a pasta "static" e cole o template que você escolheu dentro dela. Aqui utilizaremos o template MaterialAdminLTE disponivel em: https://github.com/DucThanhNguyen/MaterialAdminLTE
+Em core crie a pasta "**static**" e cole o template que você escolheu dentro dela. Aqui utilizaremos o template MaterialAdminLTE disponivel em: https://github.com/DucThanhNguyen/MaterialAdminLTE
 
-Ainda em core, crie a pasta "templates" e dentro dela os arquivos base.html e index.html
+Ainda em core, crie a pasta "**templates**" e dentro dela os arquivos **base.html** e **index.html**
 
-No arquivo base.html cole o código HTML do seu template base, carregue os arquivos staticos e crie os blocos content e title:   
+No arquivo **base.html** cole o código HTML do seu template base, carregue os arquivos estáticos e crie os blocos content e title:   
 
 > {% load static %}
 > {% block title%}{% endblock %}
@@ -55,14 +55,32 @@ Não esqueça que para carregar os arquivos css e javascript a importação deve
 `<script src="{% static 'MaterialAdminLTE-master/bower_components/jquery/dist/jquery.min.js' %}"></script>`
 
 
+Agora que configuramos nosso template base, vamos ajeitar nossa página inicial, no arquivo **index.html** estenda o template base e exiba uma mensagem de boas vindas.
 
-Cria a index.html e estende de base.html
+>     {% extends 'base.html' %}
+>     {% block  title%}Página Inicial{% endblock title %}
+>
+>     {% block content %}
+>
+>     <div class="box box-default">
+>         <div class="box-header with-border">
+>             <!-- <h3 class="box-title">Blank Box</h3> -->
+>         </div>
+>         <div class="box-body">
+>             <h3> Sejá bem-vindo ao Sistema de Agenda Médica</h3>
+>         </div>
+>    
+>     </div>
+>
+>     {% endblock content %}
 
-Cria a view e a rota.
 
-Rodou, agora vamos ajeitar os css e javascript para o template ficar bonito
+Agora crie a view:
+>     def index(request):
+>         return render(request, 'index.html')
 
-
+Agora crie a rota.
+>      path('', views.index, name='index'),
 
 ## Criando os Apps (Base, Accounts e Consultation)
 
