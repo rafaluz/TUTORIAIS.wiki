@@ -1,4 +1,6 @@
 # Tutorial Django
+### Nesse primeiro tutorial, veremos como criar um projeto Django, criar Apps, Views, Enviar dados para as views, configurar rotas, criar modelos, usar arquivos estáticos e estender templates.
+
 
 ### Instalar o django
 `pip install django`
