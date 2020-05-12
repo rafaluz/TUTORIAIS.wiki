@@ -19,9 +19,9 @@ Crie os apps
 Lembre-se que de mover as pastas dos apps para dentro da pasta agenda_medica   
 
 Registre os Apps no settings   
-> 'agenda_medica.core',
-> 'agenda_medica.accounts',
-> 'agenda_medica.consultation'
+> 'agenda_medica.core',   
+> 'agenda_medica.accounts',   
+> 'agenda_medica.consultation'   
 
 Crie os arquivos urls.py  
 Depois, inclua eles no arquivo de urls geral.   
