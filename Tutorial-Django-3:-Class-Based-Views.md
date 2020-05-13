@@ -97,9 +97,9 @@ Para finalizar, vamos criar nosso template **produto_create.html**. Para isso, b
 
 Pronto, nossa tela de criação já está funcionando. Ao cadastrar um produto somo redirecionados para a tela de listagem de produtos. Vamos adicionar nela um botão que sirva de link para exibir a tela de cadastro? Podemos criar links para urls com **{% url 'nome_da_url' %}**:
 
-    <a href="{% url 'criar_produto' %}"><button>Novo Produto</button></a>
+>     <a href="{% url 'criar_produto' %}"><button>Novo Produto</button></a>
 
-
+Nosso sistema está funcional, porem não está com um design bacana, então sua missão é customizar o formulário para deixa-lo mais "bonito" utilizando o **Boostrap**. Para isso você pode utilizar o **django-crispy-forms** que formata o formulário pra você, ou o **Django Widget Tweaks** que te permite inserir classes nos elementos html.
 
 ## Update
 ## Delete
