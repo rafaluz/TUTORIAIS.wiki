@@ -61,6 +61,28 @@ Agora, para finalizar, no nosso template, recebemos o objeto com o nome object.
 >     <p>Valor: {{ object.valor }}</p>
 
 ## Create
+
+Não realizamos a criação de produtos no tutorial anterior com funções, então pesquisem e observem a quantidade de código produzido. Agora, comparem com a simplicidade de cadastrar um produto com o CreateView.
+
+Primeiro, vamos importa-lo. Aproveitem e importem UpdateView e DeleteView que serão utilizados mais a frente.
+
+>     from django.views.generic.edit import CreateView, UpdateView, DeleteView
+
+Agora vamos criar nossa view. Basta definir o modelo, os atributos que serão mostrados (fields) e definir a página que será redirecionada em caso de sucesso.
+Como não estamos seguindo o padrão, vamos definir manualmente também o nosso template. 
+
+>     class ProdutoCreate(CreateView):
+>         model = Produto
+>         template_name = 'produto/produto_create.html'
+>         fields = ['nome','valor']
+>    
+>         def get_success_url(self):
+>             return reverse('listar_produto')
+
+Observações:   
+* Se tivermos muitos atributos, podemos definir `fields = '__all__'` para não ter que digitar de um por um. Podemos omitir os fields se definirmos um formulário com **form_class**. Mas isso é conteúdo pra uma outra aula.
+* Observe que em urls.py nós nomeamos as urls com o atributo **name** (name='criar_produto'). Podemos utilizar esse nome para chamar uma URL e foi o que fizemos em get_success_url utilizamos o nome listar_produto, que é mais prático do que digitar todo o caminho novamente.
+
 ## Update
 ## Delete
 
