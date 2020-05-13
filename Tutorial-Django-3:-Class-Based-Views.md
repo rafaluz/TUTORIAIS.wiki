@@ -109,7 +109,7 @@ Para atualizar os dados do Produto, vamos começar criando nossa view geenérica
 >         model = Produto
 >         template_name = 'produto/produto_create.html'
 >         fields = '__all__'
-
+>
 >         def get_success_url(self):
 >             return reverse('listar_produto')
 
