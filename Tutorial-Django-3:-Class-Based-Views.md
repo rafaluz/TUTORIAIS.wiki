@@ -81,7 +81,25 @@ Como não estamos seguindo o padrão, vamos definir manualmente também o nosso 
 
 Observações:   
 * Se tivermos muitos atributos, podemos definir `fields = '__all__'` para não ter que digitar de um por um. Podemos omitir os fields se definirmos um formulário com **form_class**. Mas isso é conteúdo pra uma outra aula.
-* Observe que em urls.py nós nomeamos as urls com o atributo **name** (name='criar_produto'). Podemos utilizar esse nome para chamar uma URL e foi o que fizemos em get_success_url utilizamos o nome listar_produto, que é mais prático do que digitar todo o caminho novamente.
+* Observe que em urls.py nós podemos nomear as urls com o atributo **name** (ex.: name='criar_produto'). Podemos utilizar esse nome para chamar uma URL e foi o que fizemos em get_success_url utilizamos o nome listar_produto, que é mais prático do que digitar todo o caminho novamente.
+
+Nossa rota ficou assim:   
+    > path('criar_produto', views.ProdutoCreate.as_view(), name='criar_produto'),
+
+Para finalizar, vamos criar nosso template **produto_create.html**. Para isso, basta criar um elemento **form**, definir o **method**. Devemos adicionar o **{% csrf_token %}** que é uma proteção embutida do Django contra o ataque Cross site request forgery (CSRF). Agora, basta chamar o nosso form **{{ form }}**, utilizamos o as_p para que os inputs fiquem um embaixo do outro.
+
+>         <h3 class="box-title">Criar novo produto </h3>
+>        
+>         <form method="post">{% csrf_token %}
+>             {{ form.as_p }}
+>             <input type="submit" value="Save" />
+>         </form>
+
+Pronto, nossa tela de criação já está funcionando. Ao cadastrar um produto somo redirecionados para a tela de listagem de produtos. Vamos adicionar nela um botão que sirva de link para exibir a tela de cadastro? Podemos criar links para urls com **{% url 'nome_da_url' %}**:
+
+    <a href="{% url 'criar_produto' %}"><button>Novo Produto</button></a>
+
+
 
 ## Update
 ## Delete
