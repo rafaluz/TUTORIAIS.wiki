@@ -119,7 +119,7 @@ Criamos nossa rota, passando o id do produto:
 
 Já temos nosso template pronto já que usamos o produto_create.html. Agora vamos apenas adicionar um botão editar para cada produto no **produto_list.html** e chamar a nossa url passando o id como argumento.
 
-<a href="{% url 'alterar_produto' produto.pk %}"><button>Editar</button></a>
+>     <a href="{% url 'alterar_produto' produto.pk %}"><button>Editar</button></a>
 
 Pronto, já conseguimos atualizar os nossos produtos.
 
