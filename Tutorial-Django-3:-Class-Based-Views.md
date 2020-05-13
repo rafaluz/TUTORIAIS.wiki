@@ -16,7 +16,7 @@ Agora, ao invés de criarmos uma função, iremos criar uma classe. Por padrão 
 >     class ProdutoList(ListView):
 >         model = Produto
 
-No urls.py devemos para ProdutoList.as_view():
+No urls.py devemos chamar ProdutoList.as_view():
 
 >      path('listar_produto', views.ProdutoList.as_view(), name='listar_produto'),
 
@@ -102,6 +102,27 @@ Pronto, nossa tela de criação já está funcionando. Ao cadastrar um produto s
 Nosso sistema está funcional, porem não está com um design bacana, então sua missão é customizar o formulário para deixa-lo mais "bonito" utilizando o **Boostrap**. Para isso você pode utilizar o **django-crispy-forms** que formata o formulário pra você, ou o **Django Widget Tweaks** que te permite inserir classes nos elementos html.
 
 ## Update
+
+Para atualizar os dados do Produto, vamos começar criando nossa view geenérica. Lembre-se que já importamos o UpdateView. Perceba, que foi apenas um "copia e cola" do ProdutoCreate. Note que podemos utilizar o mesmo html do create, sendo necessário a criação de outro template apenas se for haver alguma customização a mais.
+
+>     class ProdutoUpdate(UpdateView):
+>         model = Produto
+>         template_name = 'produto/produto_create.html'
+>         fields = '__all__'
+
+>         def get_success_url(self):
+>             return reverse('listar_produto')
+
+Criamos nossa rota, passando o id do produto:
+
+>     path('alterar_produto/<int:pk>', views.ProdutoUpdate.as_view(), name='alterar_produto'),
+
+Já temos nosso template pronto já que usamos o produto_create.html. Agora vamos apenas adicionar um botão editar para cada produto no **produto_list.html** e chamar a nossa url passando o id como argumento.
+
+<a href="{% url 'alterar_produto' produto.pk %}"><button>Editar</button></a>
+
+Pronto, já conseguimos atualizar os nossos produtos.
+
 ## Delete
 
 
