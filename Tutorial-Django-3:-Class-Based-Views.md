@@ -29,9 +29,9 @@ A lista de produtos é enviada para o html (produto_list.html), com o nome padr�
 >     {% endfor %}
 
 Acesse a URL e veja que aparecera um erro:    
-**TemplateDoesNotExist at /listar_produto   **
-**pedido/produto_list.html   **
-Isso ocorre pois por padrão o template deve estar no seguinte caminho: nomeApp/nomeModelo_list.html. Podemos criar a pasta pedido dentro de template e mover nosso html para dentro dela. Ou podemos definir manualmente o nosso template na nossa view através do atributo **template_name**.
+**TemplateDoesNotExist at /listar_produto**    
+**pedido/produto_list.html**    
+Isso ocorre pois por padrão o template deve estar no seguinte caminho: **nomeApp/nomeModelo_list.html**. Podemos criar a pasta pedido dentro de template e mover nosso html para dentro dela. Ou podemos definir manualmente o nosso template na nossa view através do atributo **template_name**.
 
 >     class ProdutoList(ListView):
 >         model = Produto
