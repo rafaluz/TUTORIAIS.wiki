@@ -84,7 +84,7 @@ Observações:
 * Observe que em urls.py nós podemos nomear as urls com o atributo **name** (ex.: name='criar_produto'). Podemos utilizar esse nome para chamar uma URL e foi o que fizemos em get_success_url utilizamos o nome listar_produto, que é mais prático do que digitar todo o caminho novamente.
 
 Nossa rota ficou assim:   
-    > path('criar_produto', views.ProdutoCreate.as_view(), name='criar_produto'),
+>      path('criar_produto', views.ProdutoCreate.as_view(), name='criar_produto'),
 
 Para finalizar, vamos criar nosso template **produto_create.html**. Para isso, basta criar um elemento **form**, definir o **method**. Devemos adicionar o **{% csrf_token %}** que é uma proteção embutida do Django contra o ataque Cross site request forgery (CSRF). Agora, basta chamar o nosso form **{{ form }}**, utilizamos o as_p para que os inputs fiquem um embaixo do outro.
 
