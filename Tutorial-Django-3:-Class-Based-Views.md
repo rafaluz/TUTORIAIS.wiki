@@ -31,13 +31,34 @@ A lista de produtos é enviada para o html (produto_list.html), com o nome padr�
 Acesse a URL e veja que aparecera um erro:    
 **TemplateDoesNotExist at /listar_produto**    
 **pedido/produto_list.html**    
-Isso ocorre pois por padrão o template deve estar no seguinte caminho: **nomeApp/nomeModelo_list.html**. Podemos criar a pasta pedido dentro de template e mover nosso html para dentro dela. Ou podemos definir manualmente o nosso template na nossa view através do atributo **template_name**.
+Isso ocorre pois por padrão o template deve estar no seguinte caminho: **nomeapp/nomedomodelo_list.html**. Podemos criar a pasta pedido dentro de template e mover nosso html para dentro dela. Ou podemos definir manualmente o nosso template na nossa view através do atributo **template_name**.
 
 >     class ProdutoList(ListView):
 >         model = Produto
 >         template_name = 'produto/produto_list.html'
 
-Note que agora os produtos são exibidos normalmente. Podemos sobrescrever diversas coisa padrões do Django, como por exemplo o atributo **context_object_name** para enviar pro html a lista de produtos com nome diferente de object_list.
+Note que agora os produtos são exibidos normalmente. Podemos sobrescrever diversas coisas padrões do Django, como por exemplo o atributo **context_object_name** para enviar pro html a lista de produtos com nome diferente de object_list.
+
+### DetailView
+Imagine que o seu modelo (no nosso caso produto) tivesse muitos atributos. Seria interessante uma tela para exibir os atributos de um único produto. Por isso criamos a função detalhesProduto no tutorial anterior. Agora iremos cria-la utilizando a generic view DetailView.
+
+Importação   
+>      from django.views.generic import DetailView
+
+Agora vamos criar nossa classe, para DetailView o template deve estar em **nomeapp/nomedomodelo_detail.html** então vamos setar manualmente com template_name. Lembre-se que é interessante sempre seguir os padrões.
+
+>     class produtoDetail(DetailView):
+>         model = Produto
+>         template_name = 'produto/produto_details.html'
+
+Atualizando a nossa rota, vale destacar que o DetailView recebe "pk" como padrão, se deixarmos "id" receberemos o erro: Generic detail view produtoDetail must be called with either an object pk or a slug in the URLconf.
+
+>    path('detalhar_produto/<int:pk>', views.produtoDetail.as_view(), name='detalhar_produto'),
+
+Agora, para finalizar, no nosso template, recebemos o objeto com o nome object.
+
+>     <p>Nome: {{ object.nome }}</p>
+>     <p>Valor: {{ object.valor }}</p>
 
 ## Create
 ## Update
