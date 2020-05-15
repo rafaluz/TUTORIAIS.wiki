@@ -146,3 +146,5 @@ Agora criamos o template:
 >         <p>Tem certeza que deseja remover o produto "{{ object }}"?</p>
 >         <input type="submit" value="Confirm">
 >     </form>
+
+Pronto, o nosso produto já pode ser removido com sucesso!
