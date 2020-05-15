@@ -125,4 +125,24 @@ Pronto, já conseguimos atualizar os nossos produtos.
 
 ## Delete
 
+Para remover um produto, vamos criar nossa view:    
+>     class ProdutoDelete(DeleteView):
+>         model = Produto
+>         success_url = reverse_lazy('listar_produto')
 
+Definir a rota:    
+>      path('deletar_produto/<int:pk>', views.ProdutoDelete.as_view(), name='deletar_produto'),
+
+Criar o botão de remoção:    
+>      <a href="{% url 'deletar_produto' produto.id %}"><button>Deletar</button></a>
+
+Note que é exibido um erro dizendo que o template não existe, isso ocorre porque é necessário criarmos um templete para confirmar a exclusão em: pedido/produto_confirm_delete.html. Porem, vamos criar na nossa pasta produto e definir manualmente em nossa view:
+
+>     template_name = 'produto/produto_confirm_delete.html'
+
+Agora criamos o template:
+
+>     <form method="post">{% csrf_token %}
+>         <p>Tem certeza que deseja remover o produto "{{ object }}"?</p>
+>         <input type="submit" value="Confirm">
+>     </form>
