@@ -6,7 +6,7 @@ Aqui você encontrara tutoriais sobre algumas tecnologias como html, css, javasc
 Ambientes virtuais:    
 - [Tutorial Virtualenv](https://github.com/rafaluz/TUTORIAIS/wiki/Tutorial-Virtualenv)
 
-Django 3
+Django 3:
 
 - [Introdução](https://github.com/rafaluz/TUTORIAIS/wiki/Tutorial-Django-3:-Introdu%C3%A7%C3%A3o)
 - [Class Based View](https://github.com/rafaluz/TUTORIAIS/wiki/Tutorial-Django-3:-Class-Based-Views)
