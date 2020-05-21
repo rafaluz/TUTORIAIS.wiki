@@ -186,6 +186,20 @@ O nosso template base já possui um botão para logout, vamos chamar nossa rota 
 
 Pronto, agora nosso login e logout estão funcionando perfeitamente.
 
+### Protegendo as views
+
+Agora que já conseguirmos logar usuários no sistema, podemos começar a proteger nossas views. Como exemplo, vamos proteger nossa view **index** localizada no app core. Vamos utilizar o decorator **login_required**.
+
+>     from django.contrib.auth.decorators import login_required
+
+Depois basta colocar o decorator em cima da view:
+
+>     @login_required
+>     def index(request):
+>         return render(request, 'index.html')
+
+Pronto, a página inicial já está protegida, ao tentar acessar ela você notara que é redirecionado para a página de login. Você pode usar esse decorator para proteger páginas que não são públicas e devem ser acessadas apenas por usuários autenticados.
+
 ## Edição do Usuário
 
 ## Recuperar senha
