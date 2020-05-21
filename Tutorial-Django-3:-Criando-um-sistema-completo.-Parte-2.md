@@ -121,17 +121,23 @@ Devemos examinar a criação de formulários no nosso template para verificar qu
 
 ## Login
 
-A documentação do django apresenta como implementar o login e logout, porém o django nós dá essas duas funcionalidades prontas e iremos utilizar elas nesse projeto. Primeiro vamos importar as duas no arquivo urls.py.
+O Django nos dá algumas funcionalidades prontas, como login, logout, alterar senha e recuperar senha prontas. Podemos utilizar elas importando: 
 
-    from django.contrib.auth.views import LoginView, LogoutView
+    from django.contrib.auth import views
 
-Agora vamos criar a rota chamando a função **LoginView**. O template padrão deve ficar em **registration/login.html** porém como criamos o nosso diferente devemos aponta-lo em template_name.
+A [documentação](https://docs.djangoproject.com/en/3.0/topics/auth/default/) nos diz que incluir a rota:     
+>       path('accounts/', include('django.contrib.auth.urls')),
 
-    path('login/', LoginView.as_view(template_name='usuario/login.html'), name='login'),
+Já nos dá [todas as rotas que precisaremos](https://github.com/django/django/blob/master/django/contrib/auth/urls.py).
 
-Devemos adicionar algumas configurações no settings.py, qual a url de login e para onde devemos ir após realizarmos o login:
+E ai bastaria criar os respectivos templates na pasta **registration** como podemos ver [github oficial](https://github.com/django/django/tree/master/django/contrib/admin/templates/registration). Porém, iremos criar manualmente para entendermos o que elas fazem.
 
->     LOGIN_URL = 'accounts:login'
+Vamos começar criando nossa rota de **login** chamando a função **LoginView**. O template padrão deve ficar em **registration/login.html** porém como criamos o nosso diferente devemos aponta-lo em template_name.
+
+    path('login/', views.LoginView.as_view(template_name='usuario/login.html'), name='login'),
+
+Devemos adicionar no settings.py para onde devemos ir após realizarmos o login:
+
 >     LOGIN_REDIRECT_URL = 'core:index'
 
 Por fim vamos criar nosso template, para isso podemos copiar o formulário de criação do usuário e modifica-lo:
@@ -200,6 +206,71 @@ Depois basta colocar o decorator em cima da view:
 
 Pronto, a página inicial já está protegida, ao tentar acessar ela você notara que é redirecionado para a página de login. Você pode usar esse decorator para proteger páginas que não são públicas e devem ser acessadas apenas por usuários autenticados.
 
+## Alterar Senha
+
+Para alterar o password o Django realiza duas etapas, o **PasswordChangeView** e o **PasswordChangeDoneView**. O primeiro exibe o formulário de alteração e o segundo apresenta uma tela com a mensagem de que a senha foi alterada. 
+Vamos criar as rotas:
+
+>     # Alterar password
+>     path('password_change/', views.PasswordChangeView.as_view(
+>         template_name='usuario/password_change_form.html', 
+>         success_url=reverse_lazy('accounts:password_change_done',
+>         )), name='password_change'),
+>     path('password_change/done/', views.PasswordChangeDoneView.as_view(template_name='usuario/password_change_done.html',), name='password_change_done'),
+
+Agora basta criar os templates html. Vamos começar com o **password_change_form.html**. Pdemos utilizar o mesmo formulário do add.html
+
+>         <form method="post" >{% csrf_token %}
+>             <div class="box-body">
+>                 {% for field in form %}
+>                     {% if field.errors %}
+>                         <div class="form-group col-md-4 has-error">
+>                             <label for="{{ fidel.name }}">{{ field.label }}</label>
+>                             {{ field|add_class:"form-control"}}
+>                             {% for erro in field.errors %}
+>                                 <span class="text-red">{{ erro }}</span> </br>
+>                             {% endfor %}
+>                         </div>
+
+>                     {% else %}
+>                         <div class="form-group col-md-4">
+>                             <label for="{{ fidel.name }}">{{ field.label }}</label>
+>                             {{ field|add_class:"form-control"}}
+>                         </div>
+>                         
+>                     {% endif %}
+>                 {% endfor %}
+>             </div>
+>             <div class="box-footer"></div>
+>                 <input type="submit" class="btn btn-primary pull-right" value="Cadastrar" />
+>             </div>  
+>         </form>
+
+Agora vamos criar o **password_change_done.html**
+>         <h2>Senha Alterada com Sucesso</h2>
+>         <a class="btn btn-primary btn-raised btn-block btn-flat" href="{% url 'core:index' %}">Ir para a página inicial</a>
+
+Agora vamos configurar a ação de alterar senha no botão do nosso template base:
+>       {% url 'accounts:password_change' %}
+
+Pronto, com isso já conseguimos alterar a senha do usuário.
+
+## Recuperar Senha
+
+É comum o usuário esquecer sua senha, por isso devemos possibilitar que ele a recupere. Para isso, o Django já tem um padrão, em que o usuário informa o email (**PasswordResetView**), uma tela é apresentada informando que foi enviado um link de recuperação para o email (**PasswordChangeDoneView**). Após ir no email e clicar no link, o usuário é encaminhado para o formulário em que ira informar a nova senha (**PasswordResetConfirmView**). Por fim é apresentado uma tela informando que a senha foi recuperada com sucesso (**PasswordResetCompleteView**).
+
+Agora vamos configurar todas essas etapas. Primeiro criaremos a rota PasswordResetView, nela temos que definir o template, o template do email enviado e para onde será direcionado. Adicione lógo também a rota do PasswordResetDoneView.
+
+>     #form para colocar email
+>     path('password_reset/', views.PasswordResetView.as_view(
+>         template_name='usuario/password_reset.html',
+>         email_template_name='usuario/password_reset_email.html',
+>         success_url=reverse_lazy('accounts:password_reset_done'),
+>         ), name='password_reset'),
+>     # mensagem apos enviar o email
+>     path('password_reset/done/', views.PasswordResetDoneView.as_view(template_name='usuario/password_reset_done.html'), name='password_reset_done'),
+
+
+
 ## Edição do Usuário
 
-## Recuperar senha
