@@ -271,6 +271,7 @@ Agora vamos configurar todas essas etapas. Primeiro criaremos a rota PasswordRes
 >     path('password_reset/done/', views.PasswordResetDoneView.as_view(template_name='usuario/password_reset_done.html'), name='password_reset_done'),
 
 Agora vamos criar o template **password_reset.html**, podemos usar o mesmo formulário criado em add.html, mudando apenas as informações na página.
+>     ....
 
 Crie o template do email que será enviado: **password_reset_email.html**. Perceba que adicionamos comando para que sejá gerado uma url única, ela só poderar ser aberta uma vez. Caso o usuário clique e não altere a senha, ele tera que recomeçar o processo para receber um novo email.
 
@@ -290,7 +291,35 @@ Crie o template do email que será enviado: **password_reset_email.html**. Perce
 >         {% endautoescape %}
 
 Por fim, criamos o **password_reset_done.html**, bastando apenas conter uma mensagem informando o usuário a acessar seu email.    
-      <h2>Foi enviado um link para o seu email</h2>
+>       <h2>Foi enviado um link para o seu email</h2>
 
-## Edição do Usuário
+Agora vamos criar as duas rotas que faltam:
 
+>     # form para inserir a nova senha
+>     path('reset/<uidb64>/<token>/', views.PasswordResetConfirmView.as_view(
+>         template_name='usuario/password_reset_confirm.html',
+>         success_url=reverse_lazy('accounts:password_reset_complete'),
+>         ), name='password_reset_confirm'),
+>     # mensagem apos redefinir a senha
+>     path('reset/done/', views.PasswordResetCompleteView.as_view(template_name='usuario/password_reset_complete.html'), name='password_reset_complete'),
+
+Após o usuário ir na sua caixa de email e clicar no link, será chamado o template **password_reset_confirm.html**:
+
+>         {% if validlink %}
+>         Digite sua nova senha duas vezes para que possamos verificar se você a digitou corretamente.
+
+>             .... aqui vem o FORMULÁRIO, pode ser o mesmo de add.html
+
+>         {% else %}
+>             O link de redefinição de senha era inválido, possivelmente porque já foi usado. Solicite uma nova redefinição de senha
+>         {% endif %}
+
+Para finalizar totalmente o processo de recuperação de senha, é apresentado o template **password_reset_complete.html**: 
+
+>     <h2> Sua senha foi redefinida com sucesso!</h2>
+
+>     <a href="{% url 'accounts:login' %}"> Clique aqui </a> para acessar a página de login.
+
+Pronto, terminamos a funcionalidade de recuperar senhas. Agora vamos finalizar criando a página onde o usuário poderá alterar seus dados pessoais.
+
+## Editar Usuário
