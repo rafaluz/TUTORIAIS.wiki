@@ -319,6 +319,7 @@ Para finalizar totalmente o processo de recuperação de senha, é apresentado o
 >     <h2> Sua senha foi redefinida com sucesso!</h2>
 >     <a href="{% url 'accounts:login' %}"> Clique aqui </a> para acessar a página de login.
 
-Pronto, terminamos a funcionalidade de recuperar senhas. Agora vamos finalizar criando a página onde o usuário poderá alterar seus dados pessoais.
+Pronto, terminamos a funcionalidade de recuperar senhas. Lembre-se de ir na tela de login e adicionar o link: **esqueceu a senha?** que inicia essas etapas de recuperação de senha.      
+Agora vamos finalizar criando a página onde o usuário poderá alterar seus dados pessoais.
 
 ## Editar Usuário
