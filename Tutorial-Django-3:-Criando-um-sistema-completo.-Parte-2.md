@@ -259,7 +259,7 @@ Pronto, com isso já conseguimos alterar a senha do usuário.
 
 É comum o usuário esquecer sua senha, por isso devemos possibilitar que ele a recupere. Para isso, o Django já tem um padrão, em que o usuário informa o email (**PasswordResetView**), uma tela é apresentada informando que foi enviado um link de recuperação para o email (**PasswordChangeDoneView**). Após ir no email e clicar no link, o usuário é encaminhado para o formulário em que ira informar a nova senha (**PasswordResetConfirmView**). Por fim é apresentado uma tela informando que a senha foi recuperada com sucesso (**PasswordResetCompleteView**).
 
-Agora vamos configurar todas essas etapas. Primeiro criaremos a rota PasswordResetView, nela temos que definir o template, o template do email enviado e para onde será direcionado. Adicione lógo também a rota do PasswordResetDoneView.
+Agora vamos configurar todas essas etapas. Primeiro criaremos a rota PasswordResetView, nela temos que definir o template, o template do email enviado e para onde o usuário será direcionado. Adicione lógo também a rota do PasswordResetDoneView.
 
 >     #form para colocar email
 >     path('password_reset/', views.PasswordResetView.as_view(
@@ -270,7 +270,27 @@ Agora vamos configurar todas essas etapas. Primeiro criaremos a rota PasswordRes
 >     # mensagem apos enviar o email
 >     path('password_reset/done/', views.PasswordResetDoneView.as_view(template_name='usuario/password_reset_done.html'), name='password_reset_done'),
 
+Agora vamos criar o template **password_reset.html**, podemos usar o mesmo formulário criado em add.html, mudando apenas as informações na página.
 
+Crie o template do email que será enviado: **password_reset_email.html**. Perceba que adicionamos comando para que sejá gerado uma url única, ela só poderar ser aberta uma vez. Caso o usuário clique e não altere a senha, ele tera que recomeçar o processo para receber um novo email.
+
+>         {% load i18n %}{% autoescape off %}
+>
+>         Você está recebendo este e-mail porque solicitou uma redefinição de senha para sua conta de usuário no sistema AgendaMédica
+>
+>         Por favor, vá para a página seguinte e escolha uma nova senha: 
+>         {% block reset_link %}
+>         {{ protocol }}://{{ domain }}{% url 'accounts:password_reset_confirm' uidb64=uid token=token %}
+>         {% endblock %}
+>
+>         Seu nome de usuário, caso você tenha esquecido:  {{ user.get_username }}
+>
+>         Obrigado por usar o AgendaMédica!
+>
+>         {% endautoescape %}
+
+Por fim, criamos o **password_reset_done.html**, bastando apenas conter uma mensagem informando o usuário a acessar seu email.    
+      <h2>Foi enviado um link para o seu email</h2>
 
 ## Edição do Usuário
 
