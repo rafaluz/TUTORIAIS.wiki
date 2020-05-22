@@ -231,7 +231,7 @@ Agora basta criar os templates html. Vamos começar com o **password_change_form
 >                                 <span class="text-red">{{ erro }}</span> </br>
 >                             {% endfor %}
 >                         </div>
-
+>
 >                     {% else %}
 >                         <div class="form-group col-md-4">
 >                             <label for="{{ fidel.name }}">{{ field.label }}</label>
@@ -271,7 +271,7 @@ Agora vamos configurar todas essas etapas. Primeiro criaremos a rota PasswordRes
 >     path('password_reset/done/', views.PasswordResetDoneView.as_view(template_name='usuario/password_reset_done.html'), name='password_reset_done'),
 
 Agora vamos criar o template **password_reset.html**, podemos usar o mesmo formulário criado em add.html, mudando apenas as informações na página.
->     ....
+>     .... aqui vem o FORMULÁRIO, pode ser o mesmo de add.html
 
 Crie o template do email que será enviado: **password_reset_email.html**. Perceba que adicionamos comando para que sejá gerado uma url única, ela só poderar ser aberta uma vez. Caso o usuário clique e não altere a senha, ele tera que recomeçar o processo para receber um novo email.
 
@@ -307,9 +307,9 @@ Após o usuário ir na sua caixa de email e clicar no link, será chamado o temp
 
 >         {% if validlink %}
 >         Digite sua nova senha duas vezes para que possamos verificar se você a digitou corretamente.
-
+>
 >             .... aqui vem o FORMULÁRIO, pode ser o mesmo de add.html
-
+>
 >         {% else %}
 >             O link de redefinição de senha era inválido, possivelmente porque já foi usado. Solicite uma nova redefinição de senha
 >         {% endif %}
@@ -317,7 +317,6 @@ Após o usuário ir na sua caixa de email e clicar no link, será chamado o temp
 Para finalizar totalmente o processo de recuperação de senha, é apresentado o template **password_reset_complete.html**: 
 
 >     <h2> Sua senha foi redefinida com sucesso!</h2>
-
 >     <a href="{% url 'accounts:login' %}"> Clique aqui </a> para acessar a página de login.
 
 Pronto, terminamos a funcionalidade de recuperar senhas. Agora vamos finalizar criando a página onde o usuário poderá alterar seus dados pessoais.
