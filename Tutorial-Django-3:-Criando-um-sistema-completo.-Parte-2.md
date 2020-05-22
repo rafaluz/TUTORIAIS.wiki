@@ -323,3 +323,5 @@ Pronto, terminamos a funcionalidade de recuperar senhas. Lembre-se de ir na tela
 Agora vamos finalizar criando a página onde o usuário poderá alterar seus dados pessoais.
 
 ## Editar Usuário
+
+A tela de edição fica como um desafio para vocês, ok? Abraços!
