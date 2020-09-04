@@ -78,7 +78,7 @@ Observação3: É melhor usar o virtualenvwrapper, ou anaconda.
 ### Instalar pacotes
     pip instal nome_do_pacote 
   
-    ex: pip install django
+    ex: pip install Django==3.0.5
 
 
 
