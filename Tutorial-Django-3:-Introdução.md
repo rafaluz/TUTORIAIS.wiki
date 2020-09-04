@@ -41,15 +41,15 @@ Primeiro, iremos criar um hello world
    1. registre ele no settings ('delivery.pedido')
    1. Crie o arquivo urls.py
 
->     from django.urls import path, include   
+>     from django.urls import path   
 >     from . import views   
 >     urlpatterns = [ 
 >         path('olamundo', views.helloWorld),   
 >     ]  
 
    1. Agora inclua as urls de pedido dentro das urls gerais 
-
-    path('', include('delivery.pedido.urls')),
+>     from django.urls import path, include 
+>     path('', include('delivery.pedido.urls')),
 
 1. Crie a view helloWorld
 
