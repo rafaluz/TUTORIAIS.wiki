@@ -3,7 +3,7 @@
 
 
 ### Instalar o django
-`pip install django`
+`pip install Django==3.0.5`
 
 ### Criar um projeto
 `django-admin startproject momeDoProjeto .`
