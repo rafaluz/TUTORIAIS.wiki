@@ -107,11 +107,13 @@ Criando a url:
 > path('listar_produto', views.listarProdutos, name='listar_produto'),  
 
 Criando a view:   
+Lembre de importar seu modelo       
 >     def listarProdutos(request):
 >         produtos = Produto.objects.all()
 >         return render(request, 'produto/produto_list.html',{'produtos': produtos})
 
-Criando o template:    
+Criando o template:     
+Deve-se criar uma pasta chamada "**templates**" dentro do app. Dentro dessa pasta deve-se criar pastas com o nome do modelo, neste caso "**produto**".   
 >     {% for produto in produtos %}
 >         <p>Nome: {{ produto.nome }}</p>
 >         <p>Valor: {{ produto.valor }}</p>
@@ -120,7 +122,7 @@ Criando o template:
 
 ## Mostrando detalhes de um produto
 URL:   
->    path('detalhar_produto/<int:id>', views.detalhesProduto, name='detalhar_produto'),
+>    path('detalhar_produto/<<int:id>>', views.detalhesProduto, name='detalhar_produto'),
 
 View:    
 >     def detalhesProduto(request, id):
