@@ -56,18 +56,43 @@ Os cabeçalhos HTML são definidos com as tags `<h1>` até `<h6>`.
 `<h2>Cabeçalho 2</h2>`   
 `<h3>Cabeçalho 3</h3>`   
 
+Resultado:   
+> <h1>Cabeçalho 1</h1> 
+> <h2>Cabeçalho 2</h2>   
+> <h3>Cabeçalho 3</h3>
+
+
+
 ## Parágrafos HTML
 Os parágrafos HTML são definidos com a tag `<p>`.    
 `<p>Este é um parágrafo.</p>`    
 `<p>Este é outro parágrafo.</p>`    
 
+Resultado:
+> <p>Este é um parágrafo.</p>    
+> <p>Este é outro parágrafo.</p>
+
+
 ## Links HTML
 Os links HTML são definidos com a tag `<a>`:
 
-Exemplo
-`<a href="https://www.ifpi.edu.br">Este é um link para o site do ifpi</a>`   
+Exemplo: `<a href="https://www.ifpi.edu.br">Este é um link para o site do ifpi</a>`   
 
-Resultado: <a href="https://www.ifpi.edu.br">Este é um link para o site do ifpi</a>
+Resultado: 
+> <a href="https://www.ifpi.edu.br">Este é um link para o site do ifpi</a>
+
+## Imagens HTML
+As imagens HTML são definidas com a tag `<img>`.
+
+As maioria das tags possuem atributos, a tag `<img>` por exemplo necessita que o atributo src (origem do arquivo) seja informado. Também podemos informar outros atributos como um texto alternativo (alt), width (largura), e height (altura).
+
+`<img src="endereçoDaImagem/nomeDaImagem.jpg" alt="Texto alternativo" width="500" height="400">`
+
+Exemplo:
+`<img src="https://www.ifpi.edu.br/topo_ifpi.png" alt="Logo do IFPI" width="100" height="110">`
+
+Resultado:
+<img src="https://www.ifpi.edu.br/topo_ifpi.png" alt="Logo do IFPI" width="100" height="110">
 
 <pre class=”prettyprint”> 
 XXXXXXXXXXXXXXXX
