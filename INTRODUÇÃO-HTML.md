@@ -95,6 +95,66 @@ Resultado:
 <img src="https://www.ifpi.edu.br/topo_ifpi.png" alt="Logo do IFPI" width="100" height="110">
 
 
+## Tabelas HTML
+As tabelas HTML permitem que os desenvolvedores da web organizem os dados em linhas e colunas.   
+
+Definimos uma tabela com a tag `<table>`.    
+Cada linha da tabela é definida com uma tag `<tr>`. Cada cabeçalho da tabela é definido com uma tag `<th>`. Cada dado/célula da tabela é definido com uma tag `<td>`.
+
+Exemplo:
+>     <table style="width:100%">
+>         <tr>
+>           <th>Nome</th>
+>           <th>Telefone</th>
+>           <th>Idade</th>
+>         </tr>
+>         <tr>
+>           <td>Rafael</td>
+>           <td>(89)99999-9999</td>
+>           <td>28</td>
+>         </tr>
+>         <tr>
+>           <td>Ifpiano</td>
+>           <td>(89)98888-88888</td>
+>           <td>110</td>
+>         </tr>
+>      </table>
+
+Resultado:
+<table style="width:100%">
+  <tr>
+    <th>Nome</th>
+    <th>Telefone</th>
+    <th>Idade</th>
+  </tr>
+  <tr>
+    <td>Rafael</td>
+    <td>(89)99999-9999</td>
+    <td>28</td>
+  </tr>
+  <tr>
+    <td>Ifpiano</td>
+    <td>(89)988888-88888</td>
+    <td>110</td>
+  </tr>
+</table>
+
+
+
+# Elementos de formatação HTML
+Os elementos de formatação foram projetados para exibir tipos especiais de texto:
+
+`<b>` - Texto em negrito    
+`<strong>` - texto importante    
+`<i>` - texto em itálico    
+`<em>` - Texto enfatizado     
+`<mark>` - texto marcado    
+`<small>` - Texto menor    
+`<del>` - Texto excluído    
+`<ins>` - texto inserido    
+`<sub>` - Texto subscrito    
+`<sup>` - Texto sobrescrito   
+
 # Estilos HTML
 O atributo style é usado para adicionar estilos a um elemento, como cor, fonte, tamanho e muito mais... o atributo style possui a seguinte sintaxe:
 
@@ -118,6 +178,13 @@ Exemplo:  `<p style="font-size:160%;">Este é um parágrafo.</p>`
 Exemplo: `<h1 style="text-align:center;">Cabeçalho centralizado</h1>`
 
 Não iremos nos focar muito no atributo style, pois iremos realizar todas as estilizações do site utilizando CSS.
+
+
+
+# Comentários HTML
+Comentários HTML não são exibidos no navegador, mas podem ajudar a documentar seu código-fonte HTML.
+
+`<!-- Escreva seu comentário aqui... -->`
 
 <pre class=”prettyprint”> 
 XXXXXXXXXXXXXXXX
