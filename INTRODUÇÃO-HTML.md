@@ -234,24 +234,13 @@ Cada elemento HTML tem um valor de exibição padrão, dependendo de que tipo de
 Um elemento de nível de bloco sempre começa em uma nova linha e ocupa toda a largura disponível    
 Um elemento embutido não começa em uma nova linha e só ocupa a largura necessária    
 
+Como exemplo de elemento em bloco temos a div, e inline temos o span. [Neste link](https://www.w3schools.com/html/html_blocks.asp) é possivel encontrar todos os elementos do tipo bloco e do tipo embutido: 
+
 O elemento `<div>` é um nível de bloco e é frequentemente usado como um contêiner para outros elementos HTML. Quando usado junto com CSS, o elemento `<div>` pode ser usado para estilizar blocos de conteúdo.
 
-Exemplo:
-        <div style="background-color:black;color:white;padding:20px;">
-            <h2>London</h2>
-            <p>London is the capital city of England. It is the most populous city in the United Kingdom, with a metropolitan area of over 13 million inhabitants.</p>
-        </div>
+O elemento `<span>` é um contêiner embutido usado para marcar uma parte de um texto ou uma parte de um documento.     
+Quando usado junto com CSS, o elemento <span> pode ser usado para estilizar partes do texto.
 
-
-
-O <span>elemento é um contêiner embutido usado para marcar uma parte de um texto ou uma parte de um documento
-
-
-
-
-<pre class=”prettyprint”> 
-XXXXXXXXXXXXXXXX
-</pre>
 
 ## Fontes
 https://pt.wikipedia.org/wiki/HTML   
