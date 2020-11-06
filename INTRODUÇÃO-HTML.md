@@ -99,7 +99,9 @@ Resultado:
 As tabelas HTML permitem que os desenvolvedores da web organizem os dados em linhas e colunas.   
 
 Definimos uma tabela com a tag `<table>`.    
-Cada linha da tabela é definida com uma tag `<tr>`. Cada cabeçalho da tabela é definido com uma tag `<th>`. Cada dado/célula da tabela é definido com uma tag `<td>`.
+Cada linha da tabela é definida com uma tag `<tr>`.     
+Cada cabeçalho da tabela é definido com uma tag `<th>`.      
+Cada dado/célula da tabela é definido com uma tag `<td>`.    
 
 Exemplo:
 >     <table style="width:100%">
@@ -139,6 +141,46 @@ Resultado:
   </tr>
 </table>
 
+# Listas HTML
+As listas HTML permitem que os desenvolvedores da web agrupem um conjunto de itens relacionados em listas.
+     
+### Lista não ordenada    
+Uma lista não ordenada começa com a tag `<ul>`    
+Cada item da lista começa com a tag `<li>`    
+Os itens da lista serão marcados com marcadores (pequenos círculos pretos) por padrão:    
+
+Exemplo:     
+>         <ul>
+>             <li>Café</li>
+>             <li>Chá</li>
+>             <li>Leite</li>
+>         </ul>
+
+Resultado:    
+        <ul>
+            <li>Café</li>
+            <li>Chá</li>
+            <li>Leite</li>
+        </ul>
+
+###  Lista ordenada
+Uma lista ordenada começa com a tag `<ol>`.     
+Cada item da lista começa com a `<li>`.    
+Os itens da lista serão marcados com números por padrão:    
+
+Exemplo:     
+>         <ol>
+>             <li>Café</li>
+>             <li>Chá</li>
+>             <li>Leite</li>
+>         </ol>
+
+Resultado:    
+        <ol>
+            <li>Café</li>
+            <li>Chá</li>
+            <li>Leite</li>
+        </ol>
 
 
 # Elementos de formatação HTML
@@ -185,6 +227,27 @@ Não iremos nos focar muito no atributo style, pois iremos realizar todas as est
 Comentários HTML não são exibidos no navegador, mas podem ajudar a documentar seu código-fonte HTML.
 
 `<!-- Escreva seu comentário aqui... -->`
+
+# Bloco HTML e elementos embutidos
+
+Cada elemento HTML tem um valor de exibição padrão, dependendo de que tipo de elemento ele é. Existem dois valores de exibição: block e inline.     
+Um elemento de nível de bloco sempre começa em uma nova linha e ocupa toda a largura disponível    
+Um elemento embutido não começa em uma nova linha e só ocupa a largura necessária    
+
+O elemento `<div>` é um nível de bloco e é frequentemente usado como um contêiner para outros elementos HTML. Quando usado junto com CSS, o elemento `<div>` pode ser usado para estilizar blocos de conteúdo.
+
+Exemplo:
+        <div style="background-color:black;color:white;padding:20px;">
+            <h2>London</h2>
+            <p>London is the capital city of England. It is the most populous city in the United Kingdom, with a metropolitan area of over 13 million inhabitants.</p>
+        </div>
+
+
+
+O <span>elemento é um contêiner embutido usado para marcar uma parte de um texto ou uma parte de um documento
+
+
+
 
 <pre class=”prettyprint”> 
 XXXXXXXXXXXXXXXX
