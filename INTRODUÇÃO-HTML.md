@@ -100,5 +100,13 @@ XXXXXXXXXXXXXXXX
 
 
 
+# Estilos HTML
+O atributo style é usado para adicionar estilos a um elemento, como cor, fonte, tamanho e muito mais... o atributo style possui a seguinte sintaxe:
+
+`<nomeDaTag style="propriedade:valor;">`
+
+
+
 ## Fontes
-https://pt.wikipedia.org/wiki/HTML
+https://pt.wikipedia.org/wiki/HTML   
+https://www.w3schools.com/
