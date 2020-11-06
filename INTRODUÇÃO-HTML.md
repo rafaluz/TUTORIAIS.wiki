@@ -94,18 +94,34 @@ Exemplo:
 Resultado:
 <img src="https://www.ifpi.edu.br/topo_ifpi.png" alt="Logo do IFPI" width="100" height="110">
 
-<pre class=”prettyprint”> 
-XXXXXXXXXXXXXXXX
-</pre>
-
-
 
 # Estilos HTML
 O atributo style é usado para adicionar estilos a um elemento, como cor, fonte, tamanho e muito mais... o atributo style possui a seguinte sintaxe:
 
 `<nomeDaTag style="propriedade:valor;">`
 
+A seguir temos algumas propriedades:
 
+* `background-color` para a cor de fundo    
+Exemplo: `<body style="background-color:blue;"> ... </body>`
+
+* `color` para cores de texto     
+Exemplo: `<p style="color:red;">Este é um parágrafo.</p>`
+
+* `font-family` para fontes de texto     
+Exemplo: `<p style="font-family:courier;">Este é um parágrafo.</p>`
+
+* `font-size` para tamanhos de texto    
+Exemplo:  `<p style="font-size:160%;">Este é um parágrafo.</p>`
+
+* `text-align` para alinhamento de texto    
+Exemplo: `<h1 style="text-align:center;">Cabeçalho centralizado</h1>`
+
+Não iremos nos focar muito no atributo style, pois iremos realizar todas as estilizações do site utilizando CSS.
+
+<pre class=”prettyprint”> 
+XXXXXXXXXXXXXXXX
+</pre>
 
 ## Fontes
 https://pt.wikipedia.org/wiki/HTML   
