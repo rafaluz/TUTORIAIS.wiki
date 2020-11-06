@@ -22,17 +22,52 @@ Após abrir seu editor, criar um novo arquivo em branco e salva-lo com a extens�
 >             <title>Titulo da nossa página</title>
 >         </head>
 >         <body>
->             
+>             Aqui vem o conteúdo a ser exibido na nossa página
 >         </body>
 >     </html>
 
 
 Vamos entender a estrutura base do arquivo HTML.
-* <!DOCTYPE html> indica que esse arquivo é um documento HTML5, como não informamos a versão ele considera a mais atual (versão 5).
-* <html> ... </html>  Marca o inicio e o fim do documento HTML
-* <head> ... </head> Aqui colocamos informações do cabeçalho, são informações para o navegador.
-* <body> ... </body> Corpo do documento. Aqui é onde inserimos o conteúdo que queremos exibir.
+* `<!DOCTYPE html>` indica que esse arquivo é um documento HTML5, como não informamos a versão ele considera a mais atual (versão 5).
+* `<html> ... </html>`  Marca o inicio e o fim do documento HTML
+* `<head> ... </head>` Aqui colocamos informações do cabeçalho, são informações para o navegador.
+* `<body> ... </body>` Corpo do documento. Aqui é onde inserimos o conteúdo que queremos exibir.
 
+Agora, você já sabe que deve colocar o conteúdo a ser exibido dentro da tag `<body>`. Porém, como fazer isso? 
+
+O HTML descreve a estrutura de uma página da web e consiste em uma série de elementos, estes elementos informam ao navegador como exibir o conteúdo. Basicamente, os elementos HTML rotulam partes de conteúdo como "isto é um título", "isto é um parágrafo", "isto é um link", etc.
+
+Um elemento HTML é definido por uma tag inicial, algum conteúdo e uma tag final:
+<tagname> O conteúdo vem aqui... </tagname>
+
+Note que o elemento HTML é tudo, desde a tag inicial até a tag final, como no exemplo abaixo, onde temos a tag de abertura "`<h1>`", o conteúdo "Meu primeiro título" e a tag de fechamento "`</h1>`".     
+`<h1> Meu primeiro título </h1> ` 
+
+Então você já compreendeu que todo o conteúdo que quisermos exibir em uma página HTML devera ser envolvido por tags, e que essas tags dão significado ao conteúdo, se ele é um título, se é um parágrafo, se é uma imagem, etc...
+
+
+# Conhecendo algumas das principais TAGs
+
+## Cabeçalhos HTML
+
+Os cabeçalhos HTML são definidos com as tags `<h1>` até `<h6>`.
+
+`<h1>Cabeçalho 1</h1>`   
+`<h2>Cabeçalho 2</h2>`   
+`<h3>Cabeçalho 3</h3>`   
+
+## Parágrafos HTML
+Os parágrafos HTML são definidos com a tag `<p>`.    
+`<p>Este é um parágrafo.</p>`    
+`<p>Este é outro parágrafo.</p>`    
+
+## Links HTML
+Os links HTML são definidos com a tag `<a>`:
+
+Exemplo
+`<a href="https://www.ifpi.edu.br">Este é um link para o site do ifpi</a>`   
+
+Resultado: <a href="https://www.ifpi.edu.br">Este é um link para o site do ifpi</a>
 
 <pre class=”prettyprint”> 
 XXXXXXXXXXXXXXXX
