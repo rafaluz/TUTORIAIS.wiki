@@ -68,3 +68,51 @@ O form possui outros atributos além do action e method, são eles:
 * **target**: Especifica onde exibir a resposta recebida após o envio do formulário 
 
 Para mais informações acesse: https://www.w3schools.com/html/html_forms_attributes.asp
+
+### Elementos de formulário
+
+O elemento `<form>` pode conter um ou mais elementos de formulário, nós mostramos os elementos input e label, porém a vários outros, segue a lista:
+
+* **`<form>`**	Define um formulário HTML para entrada do usuário
+* **`<input>`**	Define um controle de entrada
+* **`<textarea>`**	Define um controle de entrada multilinha (área de texto)
+* **`<label>`**	Define um rótulo para um elemento <input>
+* **`<fieldset>`**	Agrupa elementos relacionados em um formulário
+* **`<legend>`**	Define uma legenda para um elemento <fieldset>
+* **`<select>`**	Define uma lista suspensa
+* **`<optgroup>`**	Define um grupo de opções relacionadas em uma lista suspensa
+* **`<option>`**	Define uma opção em uma lista suspensa
+* **`<button>`**	Define um botão clicável
+* **`<datalist>`**	Especifica uma lista de opções predefinidas para controles de entrada
+* **`<output>`**	 Define o resultado de um cálculo
+
+Para mais informações acesse: https://www.w3schools.com/html/html_form_elements.asp
+
+### Tipos de entrada
+
+Existem diferentes tipos de entrada que você pode usar em HTML como texto, email, telefone, arquivo, data, imagem, senha e muito mais. Segue abaixo a lista de tipos de entradas HTML. 
+
+* **`<input type="button">`**
+* **`<input type="checkbox">`**
+* **`<input type="color">`**
+* **`<input type="date">`**
+* **`<input type="datetime-local">`**
+* **`<input type="email">`**
+* **`<input type="file">`**
+* **`<input type="hidden">`**
+* **`<input type="image">`**
+* **`<input type="month">`**
+* **`<input type="number">`**
+* **`<input type="password">`**
+* **`<input type="radio">`**
+* **`<input type="range">`**
+* **`<input type="reset">`**
+* **`<input type="search">`**
+* **`<input type="submit">`**
+* **`<input type="tel">`**
+* **`<input type="text">`**
+* **`<input type="time">`**
+* **`<input type="url">`**
+* **`<input type="week">`**
+   
+Para mais informações acesse: https://www.w3schools.com/html/html_form_input_types.asp
