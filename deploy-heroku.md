@@ -25,6 +25,7 @@ Crie o arquivo .gitignore e adicione tudo que não deve ir para o repositório r
 * Adicione o domínio: `ALLOWED_HOSTS = ['https://deliveryrafa.herokuapp.com']`
 * Importe o django_heroku: `import django_heroku`
 * Na ultima linha insira: `django_heroku.settings(locals())`
+* Adicione o comando: STATIC_ROOT = os.path.join(BASE_DIR, 'staticfile')
 
 ### Crie um arquivo chamado Procfile na pasta raiz do projeto:
 `web: gunicorn delivery.wsgi`
