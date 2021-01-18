@@ -5,7 +5,7 @@
 `sudo apt update`    
 `sudo apt install python3-pip`
 
-`sudo pip install virtualenv`
+`sudo pip3 install virtualenv`
 
 #Criando ambiente virtual
 
@@ -35,15 +35,15 @@
 
 #Ver tudo que está instalado no ambiente
 
-`pip freeze`
+`pip3 freeze`
 
 #Criando lista das dependências do ambiente
 
-`pip freeze > requeriments.txt`
+`pip3 freeze > requeriments.txt`
 
 #Instalando dependencias de um projeto dentro do ambiente
 
-`pip install -r requirements.txt`
+`pip3 install -r requirements.txt`
 
 
 
