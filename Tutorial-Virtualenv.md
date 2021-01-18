@@ -2,7 +2,7 @@
 
 #Instalando virtualenv no Linux (Ubunto)
 
-`sudo apt update`
+`sudo apt update`    
 `sudo apt install python3-pip`
 
 `sudo pip install virtualenv`
